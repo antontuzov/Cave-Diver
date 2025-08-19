@@ -1,0 +1,132 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #0a1929, #000033);
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #e0f7fa;
+}
+
+#game-container {
+    position: relative;
+    border: 3px solid #004d99;
+    border-radius: 10px;
+    background: #0a1929;
+    box-shadow: 0 0 30px rgba(0, 100, 255, 0.5);
+    overflow: hidden;
+}
+
+#ui {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+    background: rgba(0, 20, 40, 0.7);
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    gap: 20px;
+    border: 1px solid #00a8ff;
+}
+
+#ui div {
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 5px #00a8ff;
+}
+
+#gameCanvas {
+    display: block;
+    background: #0a1929;
+}
+
+#game-over,
+#level-complete {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 10, 30, 0.95);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 20;
+    border: 2px solid #ff3366;
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+    width: 300px;
+}
+
+#level-complete {
+    border-color: #4CAF50;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+}
+
+#game-over h2,
+#level-complete h2 {
+    margin-top: 0;
+    color: #ff3366;
+    text-shadow: 0 0 10px rgba(255, 51, 102, 0.7);
+}
+
+#level-complete h2 {
+    color: #4CAF50;
+    text-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+}
+
+button {
+    background: linear-gradient(to bottom, #00a8ff, #0077b6);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(0, 168, 255, 0.5);
+}
+
+button:hover {
+    background: linear-gradient(to bottom, #00c3ff, #0096d6);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 168, 255, 0.7);
+}
+
+#instructions {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    color: #a0d2eb;
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+}
+
+.hidden {
+    display: none;
+}
+
+#oxygen.low {
+    color: #ff5252;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
